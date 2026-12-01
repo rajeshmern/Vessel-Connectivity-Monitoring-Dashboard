@@ -16,11 +16,15 @@ CREATE TABLE IF NOT EXISTS vessels (
   technology   TEXT NOT NULL CHECK (technology IN ('LEO', 'VSAT_KU', 'VSAT_KA', 'LBAND', 'LTE')),
   created_at   INTEGER NOT NULL
 );
-
 CREATE INDEX IF NOT EXISTS idx_vessels_provider ON vessels(provider_id);
+
+
 
 -- Latest known state, one row per vessel. Kept separate from the sample log
 -- so the fleet table does not have to dig through history to show "now".
+
+
+
 CREATE TABLE IF NOT EXISTS vessel_status (
   vessel_id         INTEGER PRIMARY KEY REFERENCES vessels(id) ON DELETE CASCADE,
   status            TEXT NOT NULL CHECK (status IN ('online', 'degraded', 'offline')),
@@ -62,6 +66,8 @@ CREATE INDEX IF NOT EXISTS idx_alerts_vessel ON alerts(vessel_id, opened_at);
 CREATE INDEX IF NOT EXISTS idx_alerts_open ON alerts(resolved_at, opened_at);
 
 -- A vessel can only have one open alert of each type. Enforced here, not just
--- in code, so a bug in the ingest path cannot create duplicates.
+-- in code, so a bug in the ingest path cannot create duplicates. 
+
+
 CREATE UNIQUE INDEX IF NOT EXISTS idx_alerts_one_open
   ON alerts(vessel_id, type) WHERE resolved_at IS NULL;

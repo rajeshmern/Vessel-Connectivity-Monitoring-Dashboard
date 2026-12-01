@@ -17,12 +17,11 @@ export function alertsView({ query }) {
     type: ['offline', 'degraded'].includes(query.get('type')) ? query.get('type') : '',
     page: 1,
   };
-
   const results = h('div');
-
   const typeSelect = h(
     'select',
     {
+      
       class: 'select',
       id: 'a-type',
       onChange() {
@@ -35,7 +34,6 @@ export function alertsView({ query }) {
     h('option', { value: 'offline', selected: filters.type === 'offline' }, 'Offline only'),
     h('option', { value: 'degraded', selected: filters.type === 'degraded' }, 'Degraded only'),
   );
-
   const el = h(
     'section',
     { class: 'panel' },
@@ -61,7 +59,7 @@ export function alertsView({ query }) {
     ),
     results,
   );
-
+  
   async function acknowledge(alert) {
     try {
       await api.post(`/api/alerts/${alert.id}/acknowledge`);
@@ -104,6 +102,7 @@ export function alertsView({ query }) {
       );
       return;
     }
+
     replace(
       results,
       h(
@@ -120,6 +119,7 @@ export function alertsView({ query }) {
           h('tbody', null, data.items.map(row)),
         ),
       ),
+
       pager({
         page: data.page,
         pageSize: data.pageSize,
